@@ -5087,16 +5087,11 @@
                         <li>Telegram Pengadu: <strong class="font-mono">${escapeHtml(record.noTelefon)}</strong></li>
                         <li>Telegram Super Admin: <strong class="font-mono">${adminUsername ? '@' + escapeHtml(adminUsername) : '+' + escapeHtml(adminPhone)}</strong> ${telegramSent ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">Dihantar Automatik</span>' : ''}</li>
                     </ul>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                    <div class="pt-1">
                         <button type="button" onclick="openComplainantTelegramCopy()"
-                            class="h-10 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-sm cursor-pointer">
+                            class="w-full h-10 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-sm cursor-pointer">
                             <i class="fa-brands fa-telegram text-sm"></i>
                             <span>${botUsername ? 'Terima di Telegram Saya' : 'Simpan Salinan di Telegram'}</span>
-                        </button>
-                        <button type="button" onclick="openAdminTelegramDirect()"
-                            class="h-10 px-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-sm cursor-pointer">
-                            <i class="fa-solid fa-paper-plane text-sky-300 text-xs"></i>
-                            <span>Hantar ke Telegram Admin</span>
                         </button>
                     </div>
                     <div class="flex items-center justify-between gap-2 pt-1 border-t border-sky-200/70 text-[11px] text-sky-800">
