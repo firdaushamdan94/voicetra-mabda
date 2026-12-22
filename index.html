@@ -6340,21 +6340,7 @@ const JADUAL_ALL_MONTHS_2026 = {
             { tarikh: '14 Dis', hari: 'Isnin', kumpulan: 'PETUGAS KHAS', petugas: 'Ustaz Zulfazdli & Ustazah Nisak', kalendar: 'PETUGAS KHAS ASRAMA', isSpecial: true, isWeekend: false },
             { tarikh: '15 Dis', hari: 'Selasa', kumpulan: 'PETUGAS KHAS', petugas: 'Cikgu Hafreez & Cikgu Ela', kalendar: 'PETUGAS KHAS ASRAMA', isSpecial: true, isWeekend: false },
             { tarikh: '16 Dis', hari: 'Rabu', kumpulan: 'PETUGAS KHAS', petugas: 'Cikgu Hafreez & Ustazah Safwanah', kalendar: 'PETUGAS KHAS ASRAMA', isSpecial: true, isWeekend: false },
-            { tarikh: '17 Dis', hari: 'Khamis', kumpulan: 'PETUGAS KHAS', petugas: 'Cikgu Hafreez & Ustazah Safwanah', kalendar: 'PELAJAR TINGKATAN 5 PB SELAMANYA', isSpecial: true, isWeekend: false },
-            { tarikh: '18 Dis', hari: 'Jumaat', kumpulan: 'G1', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: false },
-            { tarikh: '19 Dis', hari: 'Sabtu', kumpulan: 'G2', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: true },
-            { tarikh: '20 Dis', hari: 'Ahad', kumpulan: 'G3', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: true },
-            { tarikh: '21 Dis', hari: 'Isnin', kumpulan: 'G4', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: false },
-            { tarikh: '22 Dis', hari: 'Selasa', kumpulan: 'G5', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: false },
-            { tarikh: '23 Dis', hari: 'Rabu', kumpulan: 'G1', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: false },
-            { tarikh: '24 Dis', hari: 'Khamis', kumpulan: 'G2', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: false },
-            { tarikh: '25 Dis', hari: 'Jumaat', kumpulan: 'G3', kalendar: 'HARI KRISMAS', isWeekend: false },
-            { tarikh: '26 Dis', hari: 'Sabtu', kumpulan: 'G4', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: true },
-            { tarikh: '27 Dis', hari: 'Ahad', kumpulan: 'G5', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: true },
-            { tarikh: '28 Dis', hari: 'Isnin', kumpulan: 'G1', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: false },
-            { tarikh: '29 Dis', hari: 'Selasa', kumpulan: 'G2', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: false },
-            { tarikh: '30 Dis', hari: 'Rabu', kumpulan: 'G3', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: false },
-            { tarikh: '31 Dis', hari: 'Khamis', kumpulan: 'G4', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: false }
+            { tarikh: '17 Dis', hari: 'Khamis', kumpulan: 'PETUGAS KHAS', petugas: 'Cikgu Hafreez & Ustazah Safwanah', kalendar: 'PELAJAR TINGKATAN 5 PB SELAMANYA', isSpecial: true, isWeekend: false }
         ]
     }
 };
@@ -6781,13 +6767,12 @@ const JADUAL_ALL_MONTHS_2026 = {
                 specialNote = activeItem.kalendar || '';
                 petugasKhas = activeItem.petugas || '';
             } else {
-                // Fallback algoritma kitaran sekiranya tarikh di luar jadual tahunan
-                const rotatingGroups = ['G1', 'G2', 'G3', 'G4', 'G5'];
-                const startRef = new Date(2026, 0, 12); // Isnin 12 Jan 2026 bermula G1
-                const nowMidnight = new Date(year, month - 1, day);
-                const diffDays = Math.round((nowMidnight - startRef) / (1000 * 60 * 60 * 24));
-                const groupIndex = ((diffDays % 5) + 5) % 5;
-                activeGroup = rotatingGroups[groupIndex];
+                // Tiada janaan automatik untuk tarikh di luar jadual rasmi yang dimuat naik
+                activeGroup = '-';
+                isCuti = true;
+                isSpecial = false;
+                specialNote = 'Tiada jadual guru asrama bertugas direkodkan untuk tarikh ini.';
+                petugasKhas = '';
             }
 
             // Semak jika Super Admin menetapkan kemaskini manual untuk hari ini sahaja
