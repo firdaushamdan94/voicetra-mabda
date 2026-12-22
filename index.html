@@ -480,30 +480,24 @@
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <label class="relative flex items-start gap-3 p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-rose-300 has-[:checked]:border-rose-600 has-[:checked]:bg-rose-50/60 cursor-pointer transition shadow-2xs">
+                                <label class="relative flex items-center gap-3 p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-rose-300 has-[:checked]:border-rose-600 has-[:checked]:bg-rose-50/60 cursor-pointer transition shadow-2xs">
                                     <input type="radio" name="aduanRahsia" id="rahsia-ya" value="YA" required
                                         onchange="document.getElementById('err-aduanRahsia').classList.add('hidden')"
-                                        class="mt-0.5 w-4 h-4 text-rose-600 border-slate-300 focus:ring-rose-500 shrink-0 cursor-pointer">
-                                    <div class="text-xs leading-snug">
-                                        <span class="font-extrabold text-slate-900 flex items-center gap-1.5">
-                                            <i class="fa-solid fa-lock text-rose-600 text-[11px]"></i>
-                                            <span>YA (Rahsia)</span>
-                                        </span>
-                                        <span class="text-[11px] text-slate-500 block mt-0.5">Laporan hanya masuk ke dalam dashboard Super Admin sahaja.</span>
-                                    </div>
+                                        class="w-4 h-4 text-rose-600 border-slate-300 focus:ring-rose-500 shrink-0 cursor-pointer">
+                                    <span class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-lock text-rose-600 text-[11px]"></i>
+                                        <span>YA (Rahsia)</span>
+                                    </span>
                                 </label>
 
-                                <label class="relative flex items-start gap-3 p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-emerald-300 has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50/60 cursor-pointer transition shadow-2xs">
+                                <label class="relative flex items-center gap-3 p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-emerald-300 has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50/60 cursor-pointer transition shadow-2xs">
                                     <input type="radio" name="aduanRahsia" id="rahsia-tidak" value="TIDAK" required
                                         onchange="document.getElementById('err-aduanRahsia').classList.add('hidden')"
-                                        class="mt-0.5 w-4 h-4 text-emerald-600 border-slate-300 focus:ring-emerald-500 shrink-0 cursor-pointer">
-                                    <div class="text-xs leading-snug">
-                                        <span class="font-extrabold text-slate-900 flex items-center gap-1.5">
-                                            <i class="fa-solid fa-lock-open text-emerald-600 text-[11px]"></i>
-                                            <span>TIDAK</span>
-                                        </span>
-                                        <span class="text-[11px] text-slate-500 block mt-0.5">Laporan masuk ke dalam dashboard Super Admin dan pegawai yang dilantik.</span>
-                                    </div>
+                                        class="w-4 h-4 text-emerald-600 border-slate-300 focus:ring-emerald-500 shrink-0 cursor-pointer">
+                                    <span class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-lock-open text-emerald-600 text-[11px]"></i>
+                                        <span>TIDAK</span>
+                                    </span>
                                 </label>
                             </div>
 
