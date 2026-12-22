@@ -788,6 +788,33 @@
                             <i class="fa-solid fa-calendar-days text-amber-400"></i>
                             <span>Semak Jadual Penuh</span>
                         </button>
+                        <button type="button" id="btn-superadmin-refresh-duty" onclick="toggleSuperAdminDutyQuickBar()" class="hidden flex-1 sm:flex-initial h-9 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 text-xs font-extrabold transition inline-flex items-center justify-center gap-2 shadow-md whitespace-nowrap cursor-pointer">
+                            <i class="fa-solid fa-rotate"></i>
+                            <span>Kemaskini Jadual</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bar Kemaskini Pantas Jadual (Super Admin Sahaja) -->
+                <div id="superadmin-duty-quickbar" class="hidden relative z-10 mb-5 p-3.5 rounded-2xl bg-white/10 border border-amber-400/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="text-xs text-amber-100 font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-user-shield text-amber-400"></i>
+                        <span>Kemaskini Jadual Hari Ini (Super Admin):</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="superadmin-duty-override-select" class="h-9 px-3 rounded-xl bg-slate-900 text-white border border-white/20 text-xs font-bold focus:outline-none focus:border-amber-400">
+                            <option value="AUTO">Auto (Ikut Tarikh Hari Ini)</option>
+                            <option value="G1">Kumpulan G1 (Sir Hafreez)</option>
+                            <option value="G2">Kumpulan G2 (Ustaz Amin)</option>
+                            <option value="G3">Kumpulan G3 (Cikgu Zulfazdli)</option>
+                            <option value="G4">Kumpulan G4 (Dr. Afindiy)</option>
+                            <option value="G5">Kumpulan G5 (Cikgu Megat)</option>
+                            <option value="-">Cuti Maktab</option>
+                        </select>
+                        <button type="button" onclick="applySuperAdminDutyUpdate()" class="h-9 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-extrabold transition cursor-pointer inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-check"></i>
+                            <span>Kemas Kini</span>
+                        </button>
                     </div>
                 </div>
 
@@ -6313,7 +6340,21 @@ const JADUAL_ALL_MONTHS_2026 = {
             { tarikh: '14 Dis', hari: 'Isnin', kumpulan: 'PETUGAS KHAS', petugas: 'Ustaz Zulfazdli & Ustazah Nisak', kalendar: 'PETUGAS KHAS ASRAMA', isSpecial: true, isWeekend: false },
             { tarikh: '15 Dis', hari: 'Selasa', kumpulan: 'PETUGAS KHAS', petugas: 'Cikgu Hafreez & Cikgu Ela', kalendar: 'PETUGAS KHAS ASRAMA', isSpecial: true, isWeekend: false },
             { tarikh: '16 Dis', hari: 'Rabu', kumpulan: 'PETUGAS KHAS', petugas: 'Cikgu Hafreez & Ustazah Safwanah', kalendar: 'PETUGAS KHAS ASRAMA', isSpecial: true, isWeekend: false },
-            { tarikh: '17 Dis', hari: 'Khamis', kumpulan: 'PETUGAS KHAS', petugas: 'Cikgu Hafreez & Ustazah Safwanah', kalendar: 'PELAJAR TINGKATAN 5 PB SELAMANYA', isSpecial: true, isWeekend: false }
+            { tarikh: '17 Dis', hari: 'Khamis', kumpulan: 'PETUGAS KHAS', petugas: 'Cikgu Hafreez & Ustazah Safwanah', kalendar: 'PELAJAR TINGKATAN 5 PB SELAMANYA', isSpecial: true, isWeekend: false },
+            { tarikh: '18 Dis', hari: 'Jumaat', kumpulan: 'G1', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: false },
+            { tarikh: '19 Dis', hari: 'Sabtu', kumpulan: 'G2', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: true },
+            { tarikh: '20 Dis', hari: 'Ahad', kumpulan: 'G3', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: true },
+            { tarikh: '21 Dis', hari: 'Isnin', kumpulan: 'G4', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: false },
+            { tarikh: '22 Dis', hari: 'Selasa', kumpulan: 'G5', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: false },
+            { tarikh: '23 Dis', hari: 'Rabu', kumpulan: 'G1', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: false },
+            { tarikh: '24 Dis', hari: 'Khamis', kumpulan: 'G2', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: false },
+            { tarikh: '25 Dis', hari: 'Jumaat', kumpulan: 'G3', kalendar: 'HARI KRISMAS', isWeekend: false },
+            { tarikh: '26 Dis', hari: 'Sabtu', kumpulan: 'G4', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: true },
+            { tarikh: '27 Dis', hari: 'Ahad', kumpulan: 'G5', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: true },
+            { tarikh: '28 Dis', hari: 'Isnin', kumpulan: 'G1', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: false },
+            { tarikh: '29 Dis', hari: 'Selasa', kumpulan: 'G2', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: false },
+            { tarikh: '30 Dis', hari: 'Rabu', kumpulan: 'G3', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: false },
+            { tarikh: '31 Dis', hari: 'Khamis', kumpulan: 'G4', kalendar: 'GILIRAN HARIAN AUTOMATIK', isWeekend: false }
         ]
     }
 };
@@ -6720,7 +6761,7 @@ const JADUAL_ALL_MONTHS_2026 = {
             const monthName = BULAN_MELAYU[now.getMonth()];
 
             const monthKey = String(month);
-            const monthData = JADUAL_ALL_MONTHS_2026[monthKey];
+            const monthData = (year === 2026) ? JADUAL_ALL_MONTHS_2026[monthKey] : null;
             
             let activeItem = null;
             if (monthData && monthData.jadual) {
@@ -6743,10 +6784,22 @@ const JADUAL_ALL_MONTHS_2026 = {
                 // Fallback algoritma kitaran sekiranya tarikh di luar jadual tahunan
                 const rotatingGroups = ['G1', 'G2', 'G3', 'G4', 'G5'];
                 const startRef = new Date(2026, 0, 12); // Isnin 12 Jan 2026 bermula G1
-                const diffDays = Math.floor((now - startRef) / (1000 * 60 * 60 * 24));
+                const nowMidnight = new Date(year, month - 1, day);
+                const diffDays = Math.round((nowMidnight - startRef) / (1000 * 60 * 60 * 24));
                 const groupIndex = ((diffDays % 5) + 5) % 5;
                 activeGroup = rotatingGroups[groupIndex];
             }
+
+            // Semak jika Super Admin menetapkan kemaskini manual untuk hari ini sahaja
+            try {
+                const override = JSON.parse(localStorage.getItem('votra_duty_manual_override_v1') || 'null');
+                if (override && override.dateStr === now.toDateString() && override.group) {
+                    activeGroup = override.group;
+                    isCuti = (activeGroup === '-');
+                    isSpecial = false;
+                    petugasKhas = '';
+                }
+            } catch (e) {}
 
             return {
                 date: now,
@@ -7628,10 +7681,60 @@ const JADUAL_ALL_MONTHS_2026 = {
             if (currentDateStr !== lastObservedDutyDateStr) {
                 lastObservedDutyDateStr = currentDateStr;
                 activeDutyOverrideDate = null;
+                localStorage.removeItem('votra_duty_manual_override_v1');
                 initAutomatedDutySchedule();
             }
         }
         setInterval(checkDutyMidnightRollover, 30000);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                checkDutyMidnightRollover();
+            }
+        });
+        window.addEventListener('focus', checkDutyMidnightRollover);
+
+        function updateSuperAdminDutyButtonVisibility() {
+            const btn = document.getElementById('btn-superadmin-refresh-duty');
+            const bar = document.getElementById('superadmin-duty-quickbar');
+            const isSuperAdmin = sessionStorage.getItem('votra_admin_logged_in') === '1' &&
+                (sessionStorage.getItem('votra_admin_role') || 'SUPER_ADMIN') === 'SUPER_ADMIN';
+            if (btn) btn.classList.toggle('hidden', !isSuperAdmin);
+            if (!isSuperAdmin && bar) bar.classList.add('hidden');
+        }
+
+        function toggleSuperAdminDutyQuickBar() {
+            const bar = document.getElementById('superadmin-duty-quickbar');
+            if (!bar) return;
+            bar.classList.toggle('hidden');
+            const sel = document.getElementById('superadmin-duty-override-select');
+            if (sel) {
+                try {
+                    const ov = JSON.parse(localStorage.getItem('votra_duty_manual_override_v1') || 'null');
+                    sel.value = (ov && ov.dateStr === new Date().toDateString() && ov.group) ? ov.group : 'AUTO';
+                } catch (e) {
+                    sel.value = 'AUTO';
+                }
+            }
+        }
+
+        function applySuperAdminDutyUpdate() {
+            const sel = document.getElementById('superadmin-duty-override-select');
+            const val = sel ? sel.value : 'AUTO';
+            if (val === 'AUTO') {
+                localStorage.removeItem('votra_duty_manual_override_v1');
+            } else {
+                localStorage.setItem('votra_duty_manual_override_v1', JSON.stringify({
+                    dateStr: new Date().toDateString(),
+                    group: val
+                }));
+            }
+            activeDutyOverrideDate = null;
+            lastObservedDutyDateStr = new Date().toDateString();
+            initAutomatedDutySchedule();
+            const bar = document.getElementById('superadmin-duty-quickbar');
+            if (bar) bar.classList.add('hidden');
+            showToast('Jadual bertugas hari ini telah dikemas kini!', 'success');
+        }
 
         // Fungsi Simulasi untuk Pengesahan Konsol / Ujian
         window.simulateDutyDate = function(dateStr) {
@@ -8134,6 +8237,9 @@ const JADUAL_ALL_MONTHS_2026 = {
                 : allRecords.filter(r => !isRecordConfidential(r)).length;
             const badge = document.getElementById('admin-badge-count');
             if (badge) badge.textContent = count;
+            if (typeof updateSuperAdminDutyButtonVisibility === 'function') {
+                updateSuperAdminDutyButtonVisibility();
+            }
         }
 
         function renderAdminDashboard() {
