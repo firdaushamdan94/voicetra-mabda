@@ -3219,6 +3219,12 @@
                             <input type="text" id="tg-admin-username-input" value="pelarimuda" placeholder="pelarimuda"
                                 class="w-full px-3 py-2 rounded-xl border border-sky-300 bg-white font-mono text-xs focus:outline-none focus:border-sky-600">
                         </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-[11px] font-bold uppercase text-slate-700 mb-1">Pautan Chat / Group / Channel Khas Voicetra (Elak Saved Messages)</label>
+                            <input type="text" id="tg-admin-chat-link-input" placeholder="Contoh: https://t.me/+AbCdEfGhIjKlMnOp atau @VotraMabdaChat"
+                                class="w-full px-3 py-2 rounded-xl border border-sky-300 bg-white font-mono text-xs focus:outline-none focus:border-sky-600">
+                            <p class="text-[10px] text-sky-700 mt-1">Jika diisi, laporan tidak akan masuk ke Saved Messages atau DM peribadi anda, sebaliknya terus ke ruang chat/group khas Voicetra.</p>
+                        </div>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
@@ -3354,6 +3360,7 @@
         const TG_BOT_USERNAME_KEY = 'votra_mabda_tg_bot_username_v1';
         const TG_ADMIN_PHONE_KEY = 'votra_mabda_tg_admin_phone_v1';
         const TG_ADMIN_USERNAME_KEY = 'votra_mabda_tg_admin_username_v1';
+        const TG_ADMIN_CHAT_LINK_KEY = 'votra_mabda_tg_admin_chat_link_v1';
         let lastSubmittedRef = '';
         let lastSubmittedRecord = null;
 
@@ -3365,6 +3372,16 @@
         }
         function getSuperAdminTelegramUsername() {
             return (localStorage.getItem(TG_ADMIN_USERNAME_KEY) || SUPER_ADMIN_TELEGRAM_USERNAME).replace(/^@/, '').trim();
+        }
+        function normalizeTelegramChatUrl(raw) {
+            const val = (raw || '').trim();
+            if (!val) return '';
+            if (/^https?:\/\/(t\.me|telegram\.me)\//i.test(val)) return val;
+            if (/^(t\.me|telegram\.me)\//i.test(val)) return 'https://' + val;
+            return 'https://t.me/' + encodeURIComponent(val.replace(/^@/, ''));
+        }
+        function getSuperAdminTelegramChatLink() {
+            return (localStorage.getItem(TG_ADMIN_CHAT_LINK_KEY) || '').trim();
         }
 
         // ==================== KONFIGURASI PANGKALAN DATA AWAN (GOOGLE SHEETS & E-MEL) ====================
@@ -3395,6 +3412,10 @@
             const input = document.getElementById('cloud-gas-url-input');
             const currentUrl = getGasApiUrl();
             if (input) input.value = currentUrl;
+            const botUserInput = document.getElementById('tg-bot-username-input');
+            if (botUserInput && getTelegramBotUsername()) botUserInput.value = getTelegramBotUsername();
+            const adminChatLinkInput = document.getElementById('tg-admin-chat-link-input');
+            if (adminChatLinkInput && getSuperAdminTelegramChatLink()) adminChatLinkInput.value = getSuperAdminTelegramChatLink();
             renderModalCloudStatus();
             const resDiv = document.getElementById('cloud-test-result');
             if (resDiv) resDiv.classList.add('hidden');
@@ -3538,6 +3559,11 @@
                         const adminPhoneInput = document.getElementById('tg-admin-phone-input');
                         if (adminPhoneInput) adminPhoneInput.value = data.superAdminTelegramPhone;
                     }
+                    if (data.superAdminTelegramChatLink) {
+                        localStorage.setItem(TG_ADMIN_CHAT_LINK_KEY, data.superAdminTelegramChatLink);
+                        const adminChatLinkInput = document.getElementById('tg-admin-chat-link-input');
+                        if (adminChatLinkInput && !adminChatLinkInput.value) adminChatLinkInput.value = data.superAdminTelegramChatLink;
+                    }
                     resDiv.className = 'p-3.5 rounded-2xl text-xs font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center gap-2';
                     resDiv.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 text-base"></i> <span>Sambungan Berjaya! Backend sedia beroperasi (${data.totalRecords || 0} rekod ditemui${data.telegramConfigured ? ' &bull; Bot Telegram AKTIF' : ''}).</span>`;
                     showToast('Sambungan Google Sheets berjaya disahkan!', 'success');
@@ -3597,6 +3623,7 @@
             const chatId = (document.getElementById('tg-chat-id-input')?.value || '').trim();
             const adminPhone = (document.getElementById('tg-admin-phone-input')?.value || SUPER_ADMIN_TELEGRAM_PHONE).trim();
             const adminUsername = (document.getElementById('tg-admin-username-input')?.value || '').replace(/^@/, '').trim();
+            const adminChatLink = (document.getElementById('tg-admin-chat-link-input')?.value || '').trim();
             const resDiv = document.getElementById('tg-test-result');
             const btn = document.getElementById('btn-save-tg');
 
@@ -3604,6 +3631,8 @@
             if (adminPhone) localStorage.setItem(TG_ADMIN_PHONE_KEY, adminPhone);
             if (adminUsername) localStorage.setItem(TG_ADMIN_USERNAME_KEY, adminUsername);
             else localStorage.removeItem(TG_ADMIN_USERNAME_KEY);
+            if (adminChatLink) localStorage.setItem(TG_ADMIN_CHAT_LINK_KEY, adminChatLink);
+            else localStorage.removeItem(TG_ADMIN_CHAT_LINK_KEY);
             updateAdminCloudBanner();
 
             const origHtml = btn ? btn.innerHTML : '';
@@ -3619,6 +3648,7 @@
                     botUsername,
                     chatId,
                     adminPhone,
+                    adminChatLink,
                     webAppUrl: gasUrl
                 });
                 if (res && res.success && res.data && res.data.status === 'success') {
@@ -3848,6 +3878,7 @@
             // Selaras rekod dari Google Sheets secara automatik di latar belakang
             if (getGasApiUrl()) {
                 syncRecordsFromCloud(false);
+                syncTelegramConfigFromCloud();
             }
 
             // Kiraan Aksara
@@ -3859,6 +3890,21 @@
             // Pengendalian Hantar Borang
             document.getElementById('votra-form').addEventListener('submit', handleFormSubmit);
         });
+
+        async function syncTelegramConfigFromCloud() {
+            const url = getGasApiUrl();
+            if (!url) return;
+            try {
+                const pingUrl = url.includes('?') ? `${url}&action=ping` : `${url}?action=ping`;
+                const resp = await fetch(pingUrl);
+                const data = await resp.json();
+                if (data && data.status === 'success') {
+                    if (data.telegramBotUsername) localStorage.setItem(TG_BOT_USERNAME_KEY, data.telegramBotUsername);
+                    if (data.superAdminTelegramPhone) localStorage.setItem(TG_ADMIN_PHONE_KEY, data.superAdminTelegramPhone);
+                    if (data.superAdminTelegramChatLink) localStorage.setItem(TG_ADMIN_CHAT_LINK_KEY, data.superAdminTelegramChatLink);
+                }
+            } catch (e) {}
+        }
 
         // ==================== PENJEJAKAN KIRAAN PELAWAT & PENGISIAN ADUAN ====================
         function initVisitorTracking() {
@@ -4976,11 +5022,26 @@
         window.openAdminTelegramDirect = function() {
             const rec = lastSubmittedRecord;
             if (!rec) return;
+            const adminChatLink = getSuperAdminTelegramChatLink();
+            const botUsername = getTelegramBotUsername();
             const adminUsername = getSuperAdminTelegramUsername();
             const adminPhone = getSuperAdminTelegramPhone();
             const msg = buildTelegramReceiptMessage(rec);
             if (navigator.clipboard) {
                 navigator.clipboard.writeText(msg).catch(() => {});
+            }
+
+            if (adminChatLink) {
+                const targetUrl = normalizeTelegramChatUrl(adminChatLink);
+                showToast('Butiran aduan disalin! Tampal & hantar di ruang chat khas VOTRA MABDA.', 'success');
+                window.open(targetUrl, '_blank');
+                return;
+            }
+
+            if (botUsername) {
+                showToast(`Membuka chat khas Bot @${botUsername} untuk penghantaran aduan.`, 'success');
+                window.open(`https://t.me/${encodeURIComponent(botUsername)}?start=${encodeURIComponent(rec.nomborRujukan)}`, '_blank');
+                return;
             }
 
             if (adminUsername) {
