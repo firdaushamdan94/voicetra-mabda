@@ -4130,7 +4130,24 @@
         }
 
         function renderClickStats() {
-            const stats = getClickStats();
+            const role = sessionStorage.getItem('votra_admin_role') || 'SUPER_ADMIN';
+            const allRecords = getRecords();
+            const records = (role === 'SUPER_ADMIN')
+                ? allRecords
+                : allRecords.filter(r => !isRecordConfidential(r));
+
+            const stats = {};
+            JENIS_ADUAN_OPTIONS.forEach(opt => stats[opt.label] = 0);
+
+            records.forEach(r => {
+                const rawJenis = String(r && r.jenisAduan ? r.jenisAduan : '').trim().toUpperCase();
+                if (!rawJenis) return;
+                const matched = JENIS_ADUAN_OPTIONS.find(opt => opt.label.toUpperCase() === rawJenis);
+                if (matched) {
+                    stats[matched.label] = (stats[matched.label] || 0) + 1;
+                }
+            });
+
             const listContainer = document.getElementById('click-stats-list');
             const totalInteractionBadge = document.getElementById('analytics-total-interactions');
 
